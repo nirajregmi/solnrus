@@ -5,3 +5,28 @@
 tags
 node_modules
 __pycache__
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual env
+venv/
+env/
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*~
+client_secret_1013349592041-jgj1n3nhs58f5dsqsionkbr8ql67ko66.apps.googleusercontent.com.json
+meet-integration-hrms-6aa75e40cf66.json

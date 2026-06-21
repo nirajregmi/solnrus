@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-24 22:18:05.866775",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "onboarding_documents_section",
+  "document_type",
+  "status",
+  "uploaded_by",
+  "reviewed_remarks",
+  "column_break_iplt",
+  "file",
+  "reviewed_by",
+  "uploaded_date_and_time"
+ ],
+ "fields": [
+  {
+   "fieldname": "onboarding_documents_section",
+   "fieldtype": "Section Break",
+   "label": "Onboarding Documents"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Document Type",
+   "options": "Passport\nVisa / H-2B work authorization\nSocial Security Card\nPrior paystub",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nUnder Review\nCompleted\nRejected"
+  },
+  {
+   "fieldname": "uploaded_by",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Uploaded By"
+  },
+  {
+   "fieldname": "reviewed_remarks",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reviewed Remarks"
+  },
+  {
+   "fieldname": "column_break_iplt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "Document",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reviewed By"
+  },
+  {
+   "fieldname": "uploaded_date_and_time",
+   "fieldtype": "Datetime",
+   "label": "Uploaded Date and Time"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-25 04:15:06.687607",
+ "modified_by": "Administrator",
+ "module": "Solnrus",
+ "name": "Onboarding Required Document",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

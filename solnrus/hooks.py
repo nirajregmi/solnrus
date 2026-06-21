@@ -2,8 +2,47 @@ app_name = "solnrus"
 app_title = "Solnrus"
 app_publisher = "Neeraj Regmi"
 app_description = "Custom App for Solnrus"
-app_email = "nirajregmi13@gmai.com"
+app_email = "nirajregmi13@gmail.com"
 app_license = "mit"
+
+doc_events = {
+    "Employee": {
+        "after_insert": "solnrus.solnrus.employee_onboarding.create_employee_onboarding",
+        "on_update": "solnrus.solnrus.employee_onboarding.update_employee_onboarding"
+    },
+    "Employee Onboardings": {
+        "on_update": "solnrus.solnrus.employee_onboarding.update_employee_from_onboarding"
+    },
+    "Salary Slip": {
+        "before_insert": "solnrus.solnrus.salary_slip.get_overtime_hours"
+    },
+    "User": {
+        "before_save": [
+            "solnrus.custom_api.user.prevent_default_welcome_email",
+        ],
+        "after_insert": [
+            "solnrus.custom_api.user.send_hr_portal_welcome_email",
+            "solnrus.solnrus.custom_api.layout.create_user_layout",
+            "solnrus.solnrus.custom_api.restrict_user.user_permission",
+        ]
+    },
+    "Interview": {
+        "before_save": "solnrus.custom_api.job_applicant.capture_previous_applicant",
+        "after_insert": [
+            "solnrus.solnrus.custom_api.interview.send_interview_created_email",
+            "solnrus.custom_api.job_applicant.handle_interview_change",
+        ],
+        "on_update": "solnrus.custom_api.job_applicant.handle_interview_update",
+        "on_submit": "solnrus.custom_api.job_applicant.handle_interview_change",
+        "on_update_after_submit": "solnrus.custom_api.job_applicant.handle_interview_change",
+        "on_cancel": "solnrus.custom_api.job_applicant.handle_interview_change",
+        "after_delete": "solnrus.custom_api.job_applicant.handle_interview_delete",
+    },
+    "Job Applicant": {
+        "after_insert": "solnrus.custom_api.job_applicant.handle_applicant_update",
+        "on_update": "solnrus.custom_api.job_applicant.handle_applicant_update",
+    }
+}
 
 # Apps
 # ------------------
@@ -26,7 +65,7 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/solnrus/css/solnrus.css"
-# app_include_js = "/assets/solnrus/js/solnrus.js"
+app_include_js = "/assets/solnrus/js/desktop_override.js?v=1.0.0"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/solnrus/css/solnrus.css"
@@ -43,8 +82,11 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_js = {
+    "Job Applicant": "public/js/job_applicant.js",
+    "Interview": "public/js/interview.js",
+}
+# doctype_list_js = {"Job Applicant" : "public/js/job_applicant_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -148,6 +190,16 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = {
+    "daily": [
+		"solnrus.solnrus.custom_api.birthday.send_today_birthday_emails",
+    ],
+    "cron": {
+        "0 9 * * 1,5": [
+            "solnrus.solnrus.custom_api.daily_motivation.send_daily_motivation"
+        ]
+    },
+}
 # scheduler_events = {
 # 	"all": [
 # 		"solnrus.tasks.all"
@@ -246,4 +298,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .header {
+            background-color: #2c5282;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+        }
+        .content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 0 0 4px 4px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #2c5282;
+            color: white !important;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .steps {
+            margin: 20px 0;
+        }
+        .step {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        .step-number {
+            position: absolute;
+            left: 0;
+            background-color: #2c5282;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to Our HR & Payroll Portal</h1>
+        </div>
+        <div class="content">
+            <div class="greeting">
+                <p>Dear {{ first_name }},</p>
+                <p>Welcome to our HR & Payroll Portal.</p>
+            </div>
+
+            <p>To get started, please set your password using the link below:</p>
+
+            <center>
+                <a href="{{ link }}" class="cta-button">Reset Your Password</a>
+            </center>
+
+            <p>Once you log in, complete the following steps to finish your onboarding:</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p><strong>Update your personal details</strong><br>
+                    Keep your profile information current and accurate.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p><strong>Confirm and submit your information</strong><br>
+                    Review and finalize all your details.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p><strong>Review and sign your onboarding documents</strong><br>
+                    Complete the required onboarding documentation.</p>
+                </div>
+            </div>
+
+            <p><strong>Please complete these steps as soon as possible to avoid any delays in your onboarding.</strong></p>
+
+            <p>This portal will be used to manage your employment information, including your records, documents, and payroll details.</p>
+
+            <p>If you have any questions or did not expect this email, please contact support.</p>
+
+            <div class="footer">
+                <p>This is an automated message. Please do not reply to this email.</p>
+                <p>For support, please contact your HR department.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "TIMESHEET-.#####",
+ "creation": "2026-04-05 07:39:47.978631",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "timesheet_section",
+  "property",
+  "customer_name",
+  "status",
+  "client_email",
+  "column_break_dryd",
+  "timesheet_date",
+  "pay_period_end_date",
+  "address",
+  "department",
+  "week",
+  "email",
+  "section_break_wylh",
+  "table_lhnf",
+  "section_break_ebeu",
+  "days",
+  "section_break_vpvv",
+  "total_regular_hours",
+  "column_break_mdlm",
+  "total_overtime_hours",
+  "week_2_section",
+  "table_2",
+  "section_break_yfad",
+  "total_regular_hours_copy",
+  "column_break_gjxb",
+  "total_overtime_hours_copy",
+  "section_break_itzj",
+  "signature",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "timesheet_section",
+   "fieldtype": "Section Break",
+   "label": "Timesheet"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Branch"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "timesheet_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Pay Period Start Date"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Table",
+   "label": "Week 1",
+   "options": "Solnrus Timesheet Items"
+  },
+  {
+   "fieldname": "column_break_dryd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_ebeu",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "section_break_vpvv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_regular_hours",
+   "fieldtype": "Data",
+   "label": "Total Regular Hours (Week 1)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_mdlm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_overtime_hours",
+   "fieldtype": "Data",
+   "label": "Total Overtime Hours (Week 1)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Client Name"
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "ignore_user_permissions": 1,
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address"
+  },
+  {
+   "fieldname": "section_break_itzj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "By signing and submitting this timesheet, you certify that all hours entered fall within the selected pay period (start and end dates) and are accurate, approved, and reflect actual hours worked. You accept full responsibility for the accuracy of this submission. Any discrepancies, errors, or unauthorized entries may result in adjustments, billing corrections, or delays in processing. SOLNRUS reserves the right to review, verify, and request supporting documentation at any time.",
+   "fieldname": "signature",
+   "fieldtype": "Signature",
+   "label": "Signature"
+  },
+  {
+   "default": "First",
+   "fieldname": "week",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Week",
+   "options": "First\nSecond"
+  },
+  {
+   "fieldname": "week_2_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Week 2"
+  },
+  {
+   "fieldname": "table_2",
+   "fieldtype": "Table",
+   "options": "Solnrus Timesheet Items"
+  },
+  {
+   "fieldname": "section_break_yfad",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_regular_hours_copy",
+   "fieldtype": "Data",
+   "label": "Total Regular Hours (Week 2)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_gjxb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_overtime_hours_copy",
+   "fieldtype": "Data",
+   "label": "Total Overtime Hours (Week 2)",
+   "read_only": 1
+  },
+  {
+   "default": "hrms@solnrus.com",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "email",
+   "options": "Email"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "pay_period_end_date",
+   "fieldtype": "Date",
+   "label": "Pay Period End Date"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted"
+  },
+  {
+   "fieldname": "section_break_wylh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "table_lhnf",
+   "fieldtype": "Table",
+   "options": "Timesheet Hours Solnrus"
+  },
+  {
+   "fieldname": "client_email",
+   "fieldtype": "Data",
+   "label": "Client Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "SOLNRUS TIMESHEETS",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-06-17 10:17:40.204646",
+ "modified_by": "Administrator",
+ "module": "Solnrus",
+ "name": "SOLNRUS TIMESHEETS",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

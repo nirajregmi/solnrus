@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    font-family: sans-serif;
+    overflow: hidden;
+}
+
+/* Wrapper to maintain image aspect ratio */
+.card-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f172a; /* letterbox color */
+    z-index: 1;
+}
+
+/* Image fills wrapper without cropping */
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* show full image */
+    display: block;
+}
+
+/* Overlay container matches image area */
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+/* Name overlay */
+.name-overlay {
+    pointer-events: auto;
+    font-size: clamp(20px, 1vw, 42px);
+    font-weight: bold;
+    color: #1f2937;
+    text-align: center;
+    margin-top: 39vh;
+}
+
+/* Play button */
+.play-btn {
+    pointer-events: auto;
+    padding: 1rem 1rem;
+    font-size: clamp(22px, 0.8vw, 20px);
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(45deg,#ffb347,#ffcc33);
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,.3);
+    transition: transform .25s;
+    margin-bottom: 6%;
+    width: 35vh;
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Floating balloons */
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    opacity: .85;
+    animation: floatUp linear infinite;
+    z-index: 10; /* Add this - ensures balloons are above background */
+    pointer-events: none;
+}
+
+.balloon:after {
+    content:"";
+    position:absolute;
+    width:2px;
+    height:60px;
+    background:#fff;
+    left:50%;
+    bottom:-60px;
+}
+
+/* Balloon colors */
+.red{ background:#ff4d6d; }
+.blue{ background:#4da3ff; }
+.yellow{ background:#ffd84d; }
+.green{ background:#52ff8f; }
+.pink{ background:#ff8fd1; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-120vh) rotate(360deg); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    /* Portrait mode adjustments */
+    .name-overlay {
+        margin-top: 42vh;
+        font-size: clamp(18px, 4vw, 36px);
+    }
+    
+    .play-btn {
+        margin-bottom: 25vh;
+        padding: 1.2vh 4vw;
+        min-width: 180px;
+        font-size: clamp(14px, 2.5vh, 24px);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Tablet and mobile */
+    .name-overlay {
+        margin-top: 40vh;
+        white-space: normal; /* Allow wrapping on very small screens */
+        padding: 0 10px;
+    }
+    
+    .play-btn {
+        margin-bottom: 10vh;
+        min-width: 160px;
+        white-space: normal;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Small mobile */
+    .name-overlay {
+        margin-top: 42vh;
+        font-size: clamp(16px, 5vw, 24px);
+    }
+    
+    .play-btn {
+        margin-bottom: 8vh;
+        min-width: 140px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+    
+    .balloon {
+        width: 40px;
+        height: 60px;
+    }
+}
+
+/* Landscape mode adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    .name-overlay {
+        margin-top: 35vh;
+        font-size: clamp(16px, 3vh, 28px);
+    }
+    
+    .play-btn {
+        margin-bottom: 5vh;
+        padding: 5px 15px;
+        font-size: clamp(12px, 2vh, 20px);
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Balloons -->
+<div class="balloon red" style="left:5%; animation-duration:12s;"></div>
+<div class="balloon blue" style="left:20%; animation-duration:10s;"></div>
+<div class="balloon yellow" style="left:40%; animation-duration:14s;"></div>
+<div class="balloon green" style="left:65%; animation-duration:11s;"></div>
+<div class="balloon pink" style="left:85%; animation-duration:13s;"></div>
+
+<!-- Full-screen card wrapper -->
+<div class="card-wrapper">
+    <img src="/files/birthday-card.png" class="card-image">
+
+    <!-- Overlay: name and button -->
+    <div class="overlay">
+        <div class="name-overlay">{{ employee_name }}</div>
+        <button class="play-btn" onclick="startCelebration()">🎁 Play Celebration</button>
+    </div>
+</div>
+
+<audio id="birthdayMusic">
+    <source src="/files/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let played = false;
+function startCelebration(){
+    if(played) return;
+    const audio = document.getElementById("birthdayMusic");
+    audio.play().then(()=>{
+        burst();
+        played = true;
+    }).catch(()=>{
+        alert("Click again to enable sound");
+    });
+}
+
+function burst(){
+    confetti({ particleCount:220, spread:120, origin:{ y:0.6 } });
+    const duration = 5000;
+    const end = Date.now() + duration;
+    (function frame(){
+        confetti({ particleCount:4, angle:60, spread:55, origin:{ x:0 } });
+        confetti({ particleCount:4, angle:120, spread:55, origin:{ x:1 } });
+        if(Date.now() < end) requestAnimationFrame(frame);
+    })();
+}
+</script>
+
+</body>
+</html>

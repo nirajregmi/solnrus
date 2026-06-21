@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "EMP-ONB-.####",
+ "creation": "2026-01-23 12:20:26.151044",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "column_break_mbqz",
+  "status",
+  "document_expiry_section",
+  "passport_expiration_date",
+  "column_break_dxxp",
+  "visa_expiration_date",
+  "biodata_verification_tab",
+  "legal_name",
+  "address",
+  "contact",
+  "column_break_bita",
+  "date_of_birth",
+  "emergency_contact",
+  "asigned_property",
+  "required_documents_tab",
+  "onboarding_documents_section",
+  "table_iqph",
+  "signed_documents_section",
+  "sign_documents"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "default": "Pending Onboarding",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending Onboarding\nDocuments Pending\nUnder Review\nAwaiting Signatures\nCompleted\nRejected",
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_expiry_section",
+   "fieldtype": "Section Break",
+   "label": "Document Expiry"
+  },
+  {
+   "fieldname": "passport_expiration_date",
+   "fieldtype": "Date",
+   "label": "Passport Expiration Date"
+  },
+  {
+   "fieldname": "column_break_dxxp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visa_expiration_date",
+   "fieldtype": "Date",
+   "label": "Visa Expiration date"
+  },
+  {
+   "fieldname": "biodata_verification_tab",
+   "fieldtype": "Tab Break",
+   "label": "Personal Information"
+  },
+  {
+   "fieldname": "legal_name",
+   "fieldtype": "Data",
+   "label": "Legal Name"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address"
+  },
+  {
+   "fieldname": "contact",
+   "fieldtype": "Data",
+   "label": "Contact",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_bita",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "emergency_contact",
+   "fieldtype": "Data",
+   "label": "Emergency Contact",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "required_documents_tab",
+   "fieldtype": "Tab Break",
+   "label": "Required Documents"
+  },
+  {
+   "fieldname": "onboarding_documents_section",
+   "fieldtype": "Section Break",
+   "label": "Onboarding Documents"
+  },
+  {
+   "fieldname": "column_break_mbqz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_documents_section",
+   "fieldtype": "Section Break",
+   "label": "Signed Documents Record"
+  },
+  {
+   "fieldname": "table_iqph",
+   "fieldtype": "Table",
+   "options": "Onboarding Required Document"
+  },
+  {
+   "fieldname": "sign_documents",
+   "fieldtype": "Table",
+   "options": "Sign Documents"
+  },
+  {
+   "fetch_from": "employee.branch",
+   "fieldname": "asigned_property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned Property",
+   "options": "Branch"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-20 14:20:13.331391",
+ "modified_by": "Administrator",
+ "module": "Solnrus",
+ "name": "Employee Onboardings",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

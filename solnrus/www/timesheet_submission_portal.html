@@ -1,0 +1,1701 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ts-portal-shell">
+	<div class="ts-portal-frame">
+		<section class="ts-hero-card">
+			<div class="ts-badge">Client Timesheet Portal</div>
+			<h1 id="heroTitle">Submit employee hours.</h1>
+			<p id="heroDescription">
+				A lightweight client portal for payroll contacts to review pay periods, enter hours,
+				capture signatures, and submit timesheets in one guided flow.
+			</p>
+			<div class="ts-hero-meta" id="heroMeta">
+				<div>
+					<span>Flow</span>
+					<strong>3 guided steps</strong>
+				</div>
+				<div>
+					<span>Outcome</span>
+					<strong>Review, sign, submit</strong>
+				</div>
+			</div>
+			<div class="ts-draft-card" id="heroDraftCard" hidden>
+				<div class="ts-draft-heading">Saved Drafts</div>
+				<div class="ts-draft-list" id="heroDraftList"></div>
+			</div>
+		</section>
+
+		<section class="ts-panel">
+			<header class="ts-panel-header">
+				<div class="ts-brand">
+					<div class="ts-brand-mark" id="brandMark">S</div>
+					<div>
+						<div class="ts-brand-name">Timesheet Submission Portal</div>
+						<div class="ts-brand-subtitle" id="brandSubtitle">Client-facing approval and submission flow</div>
+					</div>
+				</div>
+				<button class="ts-ghost-btn" type="button" id="logoutBtn" hidden>Logout</button>
+			</header>
+
+			<div class="ts-stepper" aria-label="Timesheet flow">
+				<div class="ts-step active" data-step-indicator="1">
+					<div class="ts-step-number">1</div>
+					<div class="ts-step-label">Login</div>
+				</div>
+				<div class="ts-step-connector"></div>
+				<div class="ts-step" data-step-indicator="2">
+					<div class="ts-step-number">2</div>
+					<div class="ts-step-label">Entry</div>
+				</div>
+				<div class="ts-step-connector"></div>
+				<div class="ts-step" data-step-indicator="3">
+					<div class="ts-step-number">3</div>
+					<div class="ts-step-label">Sign &amp; Submit</div>
+				</div>
+			</div>
+
+			<div class="ts-step-content">
+				<section class="ts-step-panel active" data-step-panel="1">
+					<div class="ts-auth-card">
+						<div class="ts-auth-logo">S</div>
+						<h2>SOLNRUS</h2>
+						<p>Timesheet Submission Portal</p>
+						<form id="loginForm" class="ts-form-stack">
+							<label>
+								<span>Email</span>
+								<input type="email" id="username" autocomplete="username" required>
+							</label>
+							<label>
+								<span>Password</span>
+								<input type="password" id="password" autocomplete="current-password" required>
+							</label>
+							<button class="ts-primary-btn" type="submit" id="loginBtn">Login</button>
+						</form>
+						<div class="ts-login-feedback" id="loginFeedback" hidden></div>
+						<div class="ts-form-note">
+							This is a restricted portal for timesheet submission only. Unauthorized access is prohibited.
+						</div>
+					</div>
+				</section>
+
+				<section class="ts-step-panel" data-step-panel="2">
+					<div class="ts-summary-banner">
+						<div>
+							<div class="ts-summary-label">Current Stage</div>
+							<div class="ts-summary-value">Timesheet Entry</div>
+						</div>
+						<div>
+							<div class="ts-summary-label">Pay Period</div>
+							<div class="ts-summary-value" id="entryPayPeriodLabel">Not selected</div>
+						</div>
+					</div>
+
+					<div class="ts-pay-period-card">
+						<div class="ts-summary-label">Choose Pay Period</div>
+						<div class="ts-pay-period-grid">
+							<label class="ts-pay-period-field">
+								<span>From Date</span>
+								<input type="date" id="payFromDate" required>
+							</label>
+							<label class="ts-pay-period-field">
+								<span>To Date</span>
+								<input type="date" id="payToDate" required>
+							</label>
+						</div>
+					</div>
+
+					<div class="ts-table-card">
+						<table class="ts-entry-table">
+							<thead>
+								<tr>
+									<th>Employee</th>
+									<th>Week 1 Regular Hours</th>
+									<th>Week 1 Overtime Hours</th>
+									<th>Week 2 Regular Hours</th>
+									<th>Week 2 Overtime Hours</th>
+								</tr>
+							</thead>
+							<tbody id="timesheetRows"></tbody>
+						</table>
+					</div>
+
+					<div class="ts-actions ts-actions-split ts-actions-bottom">
+						<div class="ts-actions-inline">
+							<button class="ts-secondary-btn" type="button" id="addRowBtn">Add Row</button>
+							<button class="ts-link-btn" type="button" data-back-step="1">Back to Login</button>
+						</div>
+						<div class="ts-actions-inline">
+							<button class="ts-secondary-btn" type="button" id="saveDraftEntryBtn">Save Draft</button>
+							<button class="ts-primary-btn" type="button" id="reviewBtn">Review &amp; Sign</button>
+						</div>
+					</div>
+				</section>
+
+				<section class="ts-step-panel" data-step-panel="3">
+					<div class="ts-summary-banner ts-summary-banner-review">
+						<div>
+							<div class="ts-summary-label">Current Stage</div>
+							<div class="ts-summary-value">Review and Signature</div>
+						</div>
+						<div>
+							<div class="ts-summary-label">Pay Period</div>
+							<div class="ts-summary-value" id="reviewPayPeriodLabel">Not selected</div>
+						</div>
+					</div>
+
+					<div class="ts-review-grid">
+						<div class="ts-review-table-card">
+							<table class="ts-review-table">
+								<thead>
+									<tr>
+										<th>Total Employees</th>
+										<th>Week 1 Regular Hours</th>
+										<th>Week 1 Overtime Hours</th>
+										<th>Week 2 Regular Hours</th>
+										<th>Week 2 Overtime Hours</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td id="totalEmployees">5</td>
+										<td id="totalWeek1Regular">194.00</td>
+										<td id="totalWeek1Overtime">3.50</td>
+										<td id="totalWeek2Regular">196.00</td>
+										<td id="totalWeek2Overtime">6.50</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+
+						<div class="ts-card ts-signature-card">
+							<div class="ts-signature-head">
+								<h3>Signature</h3>
+								<button class="ts-link-btn" id="clearSignatureBtn" type="button">Clear</button>
+							</div>
+							<canvas id="signaturePad" width="900" height="240"></canvas>
+							<label class="ts-checkbox-row">
+								<input type="checkbox" id="confirmCheck">
+								<span>I confirm that the above information is true and correct.
+                                    By signing and submitting this timesheet, you certify that all hours entered fall within the selected pay period (start and end dates) and are accurate, approved, and reflect actual hours worked. You accept full responsibility for the accuracy of this submission. 
+                                    Any discrepancies, errors, or unauthorized entries may result in adjustments, billing corrections, or delays in processing. 
+                                    SOLNRUS reserves the right to review, verify, and request supporting documentation at any time.
+                                </span>
+							</label>
+						</div>
+					</div>
+
+					<div class="ts-actions ts-actions-split ts-actions-bottom">
+						<button class="ts-link-btn" type="button" data-back-step="2">Back to Edit</button>
+						<div class="ts-actions-inline">
+							<button class="ts-secondary-btn" type="button" id="saveDraftReviewBtn">Save Draft</button>
+							<button class="ts-submit-btn" type="button" id="submitBtn">Submit Timesheet</button>
+						</div>
+					</div>
+
+					<div class="ts-success-note" id="successMessage" hidden>
+						Once submitted, the timesheet will be locked and cannot be edited.
+					</div>
+				</section>
+			</div>
+		</section>
+	</div>
+</div>
+
+<div class="ts-modal-backdrop" id="submitSuccessModal" hidden>
+	<div class="ts-modal-card" role="dialog" aria-modal="true" aria-labelledby="submitSuccessTitle">
+		<h3 id="submitSuccessTitle">Thank you for submitting.</h3>
+		<p>Your timesheet has been submitted successfully.</p>
+		<button class="ts-primary-btn" type="button" id="submitAnotherBtn">Submit Another Timesheet</button>
+	</div>
+</div>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:wght@600&display=swap");
+
+body.timesheet-submission-portal {
+	background:
+		radial-gradient(circle at top left, rgba(32, 93, 201, 0.18), transparent 24%),
+		radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.12), transparent 18%),
+		linear-gradient(180deg, #f7faff 0%, #eef4ff 100%);
+	font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+	color: #102243;
+}
+
+body.timesheet-submission-portal .page_content {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.ts-portal-shell {
+	min-height: calc(100vh - 80px);
+	padding: 32px 20px 56px;
+}
+
+.ts-portal-frame {
+	max-width: 1280px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 320px minmax(0, 1fr);
+	gap: 28px;
+	align-items: start;
+}
+
+.ts-hero-card,
+.ts-panel,
+.ts-card,
+.ts-table-card,
+.ts-summary-banner,
+.ts-success-note,
+.ts-auth-card,
+.ts-review-table-card {
+	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(152, 180, 226, 0.32);
+	box-shadow: 0 18px 48px rgba(16, 34, 67, 0.08);
+	border-radius: 24px;
+}
+
+.ts-hero-card {
+	padding: 28px;
+	position: sticky;
+	top: 24px;
+	overflow: hidden;
+}
+
+.ts-hero-card::after {
+	content: "";
+	position: absolute;
+	inset: auto -40px -80px auto;
+	width: 180px;
+	height: 180px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(14, 165, 233, 0.08));
+}
+
+.ts-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	background: #dbeafe;
+	color: #1d4ed8;
+	margin-bottom: 16px;
+}
+
+.ts-hero-card h1 {
+	margin: 0;
+	font-family: "Fraunces", serif;
+	font-size: clamp(2rem, 3vw, 3rem);
+	line-height: 1.05;
+	max-width: 10ch;
+}
+
+.ts-hero-card p {
+	margin: 18px 0 0;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #48607f;
+}
+
+.ts-hero-meta {
+	display: grid;
+	gap: 14px;
+	margin-top: 28px;
+}
+
+.ts-hero-meta div {
+	padding: 14px 16px;
+	border-radius: 18px;
+	background: rgba(240, 246, 255, 0.82);
+	border: 1px solid rgba(152, 180, 226, 0.24);
+}
+
+.ts-hero-meta span,
+.ts-summary-label,
+.ts-brand-subtitle,
+.ts-form-note,
+.ts-card p {
+	color: #6a7f9f;
+	font-size: 13px;
+}
+
+.ts-hero-meta strong,
+.ts-summary-value {
+	display: block;
+	margin-top: 4px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #102243;
+}
+
+.ts-draft-card {
+	margin-top: 22px;
+	padding: 14px;
+	border-radius: 18px;
+	background: rgba(240, 246, 255, 0.82);
+	border: 1px solid rgba(152, 180, 226, 0.24);
+}
+
+.ts-draft-heading {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #1d4ed8;
+	margin-bottom: 10px;
+}
+
+.ts-draft-list {
+	display: grid;
+	gap: 8px;
+}
+
+.ts-draft-item {
+	padding: 10px;
+	border-radius: 12px;
+	background: #ffffff;
+	border: 1px solid rgba(152, 180, 226, 0.28);
+}
+
+.ts-draft-item-title {
+	font-size: 13px;
+	font-weight: 700;
+	color: #1f3a63;
+}
+
+.ts-draft-item-meta {
+	margin-top: 3px;
+	font-size: 12px;
+	color: #5d7291;
+}
+
+.ts-panel {
+	padding: 18px;
+	animation: ts-rise 0.45s ease;
+}
+
+.ts-panel-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px 8px 18px;
+	gap: 16px;
+}
+
+.ts-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.ts-brand-mark,
+.ts-auth-logo {
+	display: grid;
+	place-items: center;
+	border-radius: 16px;
+	background: linear-gradient(135deg, #2563eb, #0ea5e9);
+	color: #fff;
+	font-weight: 800;
+	box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+}
+
+.ts-brand-mark {
+	width: 38px;
+	height: 38px;
+	font-size: 18px;
+}
+
+.ts-brand-name {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.ts-ghost-btn,
+.ts-link-btn,
+.ts-primary-btn,
+.ts-secondary-btn,
+.ts-submit-btn {
+	border: 0;
+	border-radius: 14px;
+	padding: 12px 18px;
+	font-size: 14px;
+	font-weight: 700;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.ts-ghost-btn,
+.ts-link-btn {
+	background: #eff4ff;
+	color: #2e4b77;
+}
+
+.ts-primary-btn {
+	background: linear-gradient(135deg, #2563eb, #3b82f6);
+	color: #fff;
+	box-shadow: 0 14px 28px rgba(37, 99, 235, 0.25);
+}
+
+.ts-secondary-btn {
+	background: #e8f0ff;
+	color: #2563eb;
+}
+
+.ts-submit-btn {
+	background: linear-gradient(135deg, #16a34a, #22c55e);
+	color: #fff;
+	box-shadow: 0 14px 28px rgba(34, 197, 94, 0.2);
+}
+
+.ts-ghost-btn:hover,
+.ts-link-btn:hover,
+.ts-primary-btn:hover,
+.ts-secondary-btn:hover,
+.ts-submit-btn:hover {
+	transform: translateY(-1px);
+}
+
+.ts-stepper {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
+	gap: 10px;
+	padding: 8px 8px 20px;
+}
+
+.ts-step {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	text-align: center;
+	position: relative;
+	z-index: 1;
+}
+
+.ts-step-number {
+	width: 34px;
+	height: 34px;
+	display: grid;
+	place-items: center;
+	border-radius: 999px;
+	background: #dce7f9;
+	color: #5d7291;
+	font-weight: 800;
+	font-size: 14px;
+}
+
+.ts-step-label {
+	font-size: 12px;
+	color: #6a7f9f;
+	font-weight: 600;
+}
+
+.ts-step.active .ts-step-number,
+.ts-step.completed .ts-step-number {
+	background: linear-gradient(135deg, #2563eb, #3b82f6);
+	color: #fff;
+}
+
+.ts-step.completed .ts-step-number::before {
+	content: "✓";
+	font-size: 14px;
+}
+
+.ts-step.completed .ts-step-number {
+	font-size: 0;
+}
+
+.ts-step.active .ts-step-label,
+.ts-step.completed .ts-step-label {
+	color: #102243;
+}
+
+.ts-step-connector {
+	align-self: center;
+	height: 2px;
+	margin-top: 16px;
+	background: linear-gradient(90deg, rgba(152, 180, 226, 0.75), rgba(152, 180, 226, 0.24));
+	grid-column: span 0;
+	display: none;
+}
+
+.ts-step-content {
+	padding: 8px;
+	min-height: 650px;
+}
+
+.ts-step-panel {
+	display: none;
+	animation: ts-fade 0.24s ease;
+}
+
+.ts-step-panel.active {
+	display: block;
+}
+
+.ts-auth-card {
+	max-width: 420px;
+	margin: 12px auto 0;
+	padding: 36px;
+	text-align: center;
+}
+
+.ts-auth-logo {
+	width: 68px;
+	height: 68px;
+	margin: 0 auto 18px;
+	font-size: 34px;
+	border-radius: 20px;
+}
+
+.ts-auth-card h2 {
+	margin: 0;
+	font-size: 32px;
+	font-weight: 800;
+}
+
+.ts-auth-card p {
+	margin: 10px 0 24px;
+	font-size: 15px;
+	color: #5c6f8d;
+}
+
+.ts-form-stack,
+.ts-card {
+	display: grid;
+	gap: 18px;
+}
+
+.ts-card {
+	max-width: 620px;
+	padding: 28px;
+	margin: 28px auto 0;
+}
+
+.ts-card h3 {
+	margin: 0;
+	font-size: 28px;
+	font-weight: 800;
+}
+
+.ts-form-stack label,
+.ts-card label {
+	display: grid;
+	gap: 8px;
+	text-align: left;
+	font-size: 13px;
+	font-weight: 700;
+	color: #24426d;
+}
+
+.ts-form-stack input,
+.ts-card input,
+.ts-card select,
+.ts-name-input,
+.ts-entry-input {
+	width: 100%;
+	height: 46px;
+	border-radius: 14px;
+	border: 1px solid #d2def2;
+	background: #fff;
+	padding: 0 14px;
+	font-size: 14px;
+	color: #102243;
+	outline: 0;
+}
+
+.ts-form-stack input:focus,
+.ts-card input:focus,
+.ts-card select:focus,
+.ts-name-input:focus,
+.ts-entry-input:focus {
+	border-color: #60a5fa;
+	box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+}
+
+.ts-empty-row {
+	text-align: center;
+	color: #6a7f9f;
+	font-style: italic;
+}
+
+.ts-form-note {
+	margin-top: 12px;
+	padding-top: 14px;
+	border-top: 1px solid rgba(210, 222, 242, 0.8);
+	line-height: 1.6;
+	text-align: left;
+}
+
+.ts-login-feedback {
+	margin-top: 14px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	font-size: 13px;
+	font-weight: 700;
+	text-align: left;
+	border: 1px solid rgba(248, 113, 113, 0.18);
+	background: rgba(254, 242, 242, 0.9);
+	color: #b91c1c;
+}
+
+.ts-login-feedback.is-success {
+	border-color: rgba(34, 197, 94, 0.18);
+	background: rgba(240, 253, 244, 0.92);
+	color: #166534;
+}
+
+.ts-actions {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.ts-actions-center {
+	justify-content: center;
+	margin-top: 6px;
+}
+
+.ts-actions-split {
+	justify-content: space-between;
+}
+
+.ts-actions-inline {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.ts-actions-bottom {
+	margin-top: 22px;
+	padding: 0 4px;
+}
+
+.ts-summary-banner {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	padding: 18px 22px;
+	margin-top: 10px;
+}
+
+.ts-summary-banner-review {
+	margin-bottom: 18px;
+}
+
+.ts-pay-period-card {
+	margin-top: 18px;
+	padding: 18px 22px;
+	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(152, 180, 226, 0.32);
+	box-shadow: 0 18px 48px rgba(16, 34, 67, 0.08);
+	border-radius: 24px;
+}
+
+.ts-pay-period-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 10px;
+}
+
+.ts-pay-period-field {
+	display: grid;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #24426d;
+}
+
+.ts-pay-period-field input {
+	width: 100%;
+	height: 46px;
+	border-radius: 14px;
+	border: 1px solid #d2def2;
+	background: #fff;
+	padding: 0 14px;
+	font-size: 14px;
+	color: #102243;
+	outline: 0;
+}
+
+.ts-pay-period-field input:focus {
+	border-color: #60a5fa;
+	box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+}
+
+.ts-table-card,
+.ts-review-table-card {
+	overflow: auto;
+	margin-top: 18px;
+	padding: 8px;
+}
+
+.ts-entry-table,
+.ts-review-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	min-width: 920px;
+}
+
+.ts-entry-table th,
+.ts-entry-table td,
+.ts-review-table th,
+.ts-review-table td {
+	padding: 14px 12px;
+	border-bottom: 1px solid #e6eefb;
+	text-align: left;
+	font-size: 13px;
+}
+
+.ts-entry-table th,
+.ts-review-table th {
+	background: #f4f8ff;
+	color: #23406c;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	position: sticky;
+	top: 0;
+}
+
+.ts-entry-table tbody tr:hover {
+	background: rgba(239, 244, 255, 0.7);
+}
+
+.ts-entry-table td:first-child,
+.ts-review-table td:first-child {
+	font-weight: 700;
+	color: #102243;
+}
+
+.ts-review-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 18px;
+}
+
+.ts-signature-card {
+	padding: 24px;
+}
+
+.ts-signature-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+.ts-signature-head h3 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 800;
+}
+
+#signaturePad {
+	width: 100%;
+	height: 240px;
+	border-radius: 18px;
+	border: 1px dashed #b5c8e9;
+	background:
+		linear-gradient(180deg, rgba(248, 251, 255, 1) 0%, rgba(243, 248, 255, 1) 100%),
+		repeating-linear-gradient(180deg, transparent, transparent 37px, rgba(176, 196, 228, 0.18) 38px);
+	touch-action: none;
+	cursor: crosshair;
+}
+
+.ts-checkbox-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 16px;
+	font-weight: 600;
+	color: #23406c;
+}
+
+.ts-checkbox-row input {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+}
+
+.ts-success-note {
+	margin-top: 18px;
+	padding: 16px 18px;
+	color: #166534;
+	background: linear-gradient(180deg, rgba(236, 253, 245, 0.94), rgba(220, 252, 231, 0.94));
+	border-color: rgba(34, 197, 94, 0.18);
+	font-weight: 700;
+}
+
+.ts-toast {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	padding: 14px 18px;
+	border-radius: 16px;
+	font-weight: 700;
+	color: #fff;
+	background: rgba(16, 34, 67, 0.92);
+	box-shadow: 0 16px 40px rgba(16, 34, 67, 0.18);
+	z-index: 1000;
+	animation: ts-fade 0.2s ease;
+}
+
+.ts-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(16, 34, 67, 0.48);
+	backdrop-filter: blur(2px);
+	display: grid;
+	place-items: center;
+	padding: 20px;
+	z-index: 1100;
+}
+
+.ts-modal-card {
+	width: min(420px, 100%);
+	background: #ffffff;
+	border: 1px solid rgba(152, 180, 226, 0.32);
+	border-radius: 20px;
+	box-shadow: 0 20px 48px rgba(16, 34, 67, 0.2);
+	padding: 22px;
+	display: grid;
+	gap: 12px;
+	text-align: center;
+}
+
+.ts-modal-card h3 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 800;
+	color: #102243;
+}
+
+.ts-modal-card p {
+	margin: 0;
+	color: #48607f;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+@keyframes ts-fade {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes ts-rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 1120px) {
+	.ts-portal-frame {
+		grid-template-columns: 1fr;
+	}
+
+	.ts-hero-card {
+		position: relative;
+		top: 0;
+	}
+}
+
+@media (max-width: 840px) {
+	.ts-stepper {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		row-gap: 16px;
+	}
+
+	.ts-summary-banner {
+		grid-template-columns: 1fr;
+	}
+
+	.ts-pay-period-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ts-panel {
+		padding: 14px;
+	}
+
+	.ts-auth-card,
+	.ts-card,
+	.ts-signature-card {
+		padding: 22px;
+	}
+}
+
+@media (max-width: 640px) {
+	.ts-portal-shell {
+		padding: 16px 10px 40px;
+	}
+
+	.ts-stepper {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ts-panel-header,
+	.ts-actions-split {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.ts-actions-inline {
+		width: 100%;
+	}
+
+	.ts-actions-inline > * {
+		flex: 1 1 auto;
+	}
+
+	.ts-auth-card h2,
+	.ts-card h3 {
+		font-size: 24px;
+	}
+}
+</style>
+
+<script>
+let globalState = null;
+
+async function loadDraftForEditing(timesheetName) {
+	if (!globalState) return;
+	
+	globalState.setActionButtonState(true, "loading");
+	try {
+		const response = await globalState.callPortalMethod("solnrus.www.timesheet_submission_portal.load_draft_timesheet", {timesheet_name: timesheetName});
+		if (!response.ok) {
+			globalState.showToast(response.message || "Failed to load draft.");
+			globalState.setActionButtonState(false, "");
+			return;
+		}
+
+		const ts = response.timesheet;
+		globalState.state.draftName = ts.name;
+		globalState.payFromDateInput.value = ts.from_date;
+		globalState.payToDateInput.value = ts.to_date;
+		globalState.state.rows = ts.rows || [];
+		globalState.renderRows();
+		globalState.goToStep(2);
+		globalState.showToast("Draft loaded. You can now edit and save.");
+	} catch (error) {
+		console.error("Error loading draft:", error);
+		globalState.showToast("Error loading draft: " + (error.message || "Unknown error"));
+	} finally {
+		globalState.setActionButtonState(false, "");
+	}
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+	const state = {
+		currentStep: 1,
+		client: null,
+		rows: [],
+		draftName: null
+	};
+
+	const steps = Array.from(document.querySelectorAll("[data-step-panel]"));
+	const indicators = Array.from(document.querySelectorAll("[data-step-indicator]"));
+	const logoutBtn = document.getElementById("logoutBtn");
+	const successMessage = document.getElementById("successMessage");
+	const rowsContainer = document.getElementById("timesheetRows");
+	const loginForm = document.getElementById("loginForm");
+	const loginFeedback = document.getElementById("loginFeedback");
+	const loginBtn = document.getElementById("loginBtn");
+	const addRowBtn = document.getElementById("addRowBtn");
+	const saveDraftEntryBtn = document.getElementById("saveDraftEntryBtn");
+	const saveDraftReviewBtn = document.getElementById("saveDraftReviewBtn");
+	const submitBtn = document.getElementById("submitBtn");
+	const reviewBtn = document.getElementById("reviewBtn");
+	const usernameInput = document.getElementById("username");
+	const passwordInput = document.getElementById("password");
+	const payFromDateInput = document.getElementById("payFromDate");
+	const payToDateInput = document.getElementById("payToDate");
+	const entryPayPeriodLabel = document.getElementById("entryPayPeriodLabel");
+	const reviewPayPeriodLabel = document.getElementById("reviewPayPeriodLabel");
+	const brandMark = document.getElementById("brandMark");
+	const brandSubtitle = document.getElementById("brandSubtitle");
+	const defaultBrandMark = brandMark ? brandMark.textContent : "S";
+	const defaultBrandSubtitle = brandSubtitle ? brandSubtitle.textContent : "Client-facing approval and submission flow";
+	const heroTitle = document.getElementById("heroTitle");
+	const heroDescription = document.getElementById("heroDescription");
+	const heroMeta = document.getElementById("heroMeta");
+	const heroDraftCard = document.getElementById("heroDraftCard");
+	const heroDraftList = document.getElementById("heroDraftList");
+	const submitSuccessModal = document.getElementById("submitSuccessModal");
+	const submitAnotherBtn = document.getElementById("submitAnotherBtn");
+	const defaultHeroTitle = heroTitle ? heroTitle.textContent : "Submit employee hours.";
+	const defaultHeroDescription = heroDescription ? heroDescription.textContent : "A lightweight client portal for payroll contacts to review pay periods, enter hours, capture signatures, and submit timesheets in one guided flow.";
+
+	function showToast(message) {
+		const toast = document.createElement("div");
+		toast.className = "ts-toast";
+		toast.textContent = message;
+		document.body.appendChild(toast);
+		window.setTimeout(() => toast.remove(), 2400);
+	}
+
+	function setLoginFeedback(message, isSuccess) {
+		if (!message) {
+			loginFeedback.hidden = true;
+			loginFeedback.textContent = "";
+			loginFeedback.classList.remove("is-success");
+			return;
+		}
+
+		loginFeedback.hidden = false;
+		loginFeedback.textContent = message;
+		loginFeedback.classList.toggle("is-success", Boolean(isSuccess));
+	}
+
+	function formatDraftDate(dateValue) {
+		if (!dateValue) {
+			return "No pay period";
+		}
+		return formatDateLabel(dateValue);
+	}
+
+	function updateHeroDrafts() {
+		if (!state.client) {
+			heroTitle.textContent = defaultHeroTitle;
+			heroDescription.textContent = defaultHeroDescription;
+			heroMeta.hidden = false;
+			heroDraftCard.hidden = true;
+			heroDraftList.innerHTML = "";
+			return;
+		}
+
+		const drafts = Array.isArray(state.client.drafts) ? state.client.drafts : [];
+		heroMeta.hidden = true;
+		heroDraftCard.hidden = false;
+
+		if (!drafts.length) {
+			heroTitle.textContent = "No draft or unsaved timesheet.";
+			heroDescription.textContent = "There is no draft or unsaved timesheet right now.";
+			heroDraftList.innerHTML = '<div class="ts-draft-item"><div class="ts-draft-item-title">No drafts found</div><div class="ts-draft-item-meta">Create a new timesheet entry to get started.</div></div>';
+			return;
+		}
+
+		heroTitle.textContent = "Drafts found for this client.";
+		heroDescription.textContent = "Resume from an existing draft or continue submitting a new timesheet.";
+		heroDraftList.innerHTML = drafts.map(function (draft) {
+			const fromDate = formatDraftDate(draft.timesheet_date);
+			const toDate = formatDraftDate(draft.pay_period_end_date);
+			return '<div class="ts-draft-item" data-draft-name="' + draft.name + '" style="cursor: pointer;" onclick="loadDraftForEditing(\'' + draft.name + '\')">'
+				+ '<div class="ts-draft-item-title">' + draft.name + '</div>'
+				+ '<div class="ts-draft-item-meta">Pay Period: ' + fromDate + ' - ' + toDate + '</div>'
+				+ '</div>';
+		}).join("");
+	}
+
+	function getClientInitials(client) {
+		if (!client) {
+			return defaultBrandMark;
+		}
+
+		const firstName = (client.first_name || "").trim();
+		const lastName = (client.last_name || "").trim();
+		if (firstName && lastName) {
+			return (firstName[0] + lastName[0]).toUpperCase();
+		}
+
+		const fullName = (client.full_name || "").trim();
+		const nameParts = fullName.split(/\s+/).filter(Boolean);
+		if (nameParts.length >= 2) {
+			return (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase();
+		}
+		if (nameParts.length === 1) {
+			return nameParts[0].slice(0, 2).toUpperCase();
+		}
+
+		return defaultBrandMark;
+	}
+
+	function updateHeaderIdentity() {
+		if (!state.client) {
+			brandMark.textContent = defaultBrandMark;
+			brandSubtitle.textContent = defaultBrandSubtitle;
+			return;
+		}
+
+		brandMark.textContent = getClientInitials(state.client);
+		brandSubtitle.textContent = "Assigned Property: " + (state.client.assigned_property || "Not assigned");
+	}
+
+	async function callPortalMethod(methodPath, args) {
+		if (window.frappe && typeof window.frappe.call === "function") {
+			const response = await window.frappe.call({
+				method: methodPath,
+				args: args
+			});
+			return response.message || {};
+		}
+
+		const response = await window.fetch("/api/method/" + methodPath, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				"X-Frappe-CSRF-Token": window.csrf_token || ""
+			},
+			body: JSON.stringify(args)
+		});
+
+		const payload = await response.json();
+		if (!response.ok) {
+			throw new Error((payload && payload.message) || "Request failed");
+		}
+
+		return payload.message || {};
+	}
+
+	function formatNumber(value) {
+		return Number(value || 0).toFixed(2);
+	}
+
+	function formatDateLabel(dateValue) {
+		if (!dateValue) {
+			return "";
+		}
+		const parts = dateValue.split("-");
+		if (parts.length !== 3) {
+			return dateValue;
+		}
+		return parts[1] + "/" + parts[2] + "/" + parts[0];
+	}
+
+	function formatDateInputValue(dateObj) {
+		const year = dateObj.getFullYear();
+		const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+		const day = String(dateObj.getDate()).padStart(2, "0");
+		return year + "-" + month + "-" + day;
+	}
+
+	function setDefaultPayPeriod() {
+		const fromDate = new Date();
+		const toDate = new Date(fromDate);
+		toDate.setDate(toDate.getDate() + 13);
+
+		payFromDateInput.value = formatDateInputValue(fromDate);
+		payToDateInput.value = formatDateInputValue(toDate);
+		payToDateInput.min = payFromDateInput.value;
+	}
+
+	function getPayPeriodLabel() {
+		const fromDate = formatDateLabel(payFromDateInput.value);
+		const toDate = formatDateLabel(payToDateInput.value);
+
+		if (fromDate && toDate) {
+			return fromDate + " - " + toDate;
+		}
+		if (fromDate) {
+			return "From " + fromDate;
+		}
+		if (toDate) {
+			return "Until " + toDate;
+		}
+		return "Not selected";
+	}
+
+	function updateSummary() {
+		const filledEmployeeCount = state.rows.filter(function (row) {
+			return Boolean((row.employee || "").trim());
+		}).length;
+
+		const payPeriodLabel = getPayPeriodLabel();
+		entryPayPeriodLabel.textContent = payPeriodLabel;
+		reviewPayPeriodLabel.textContent = payPeriodLabel;
+
+		const totals = state.rows.reduce(function (accumulator, row) {
+			accumulator.week1Regular += Number(row.week1Regular || 0);
+			accumulator.week1Overtime += Number(row.week1Overtime || 0);
+			accumulator.week2Regular += Number(row.week2Regular || 0);
+			accumulator.week2Overtime += Number(row.week2Overtime || 0);
+			return accumulator;
+		}, { week1Regular: 0, week1Overtime: 0, week2Regular: 0, week2Overtime: 0 });
+
+		document.getElementById("totalEmployees").textContent = String(filledEmployeeCount);
+		document.getElementById("totalWeek1Regular").textContent = formatNumber(totals.week1Regular);
+		document.getElementById("totalWeek1Overtime").textContent = formatNumber(totals.week1Overtime);
+		document.getElementById("totalWeek2Regular").textContent = formatNumber(totals.week2Regular);
+		document.getElementById("totalWeek2Overtime").textContent = formatNumber(totals.week2Overtime);
+	}
+
+	async function loadDraftForEditingInternal(timesheetName) {
+		setActionButtonState(true, "loading");
+		try {
+			const response = await callPortalMethod("solnrus.www.timesheet_submission_portal.load_draft_timesheet", {timesheet_name: timesheetName});
+			if (!response.ok) {
+				showToast(response.message || "Failed to load draft.");
+				return;
+			}
+
+			const ts = response.timesheet;
+			state.draftName = ts.name;
+			payFromDateInput.value = ts.from_date;
+			payToDateInput.value = ts.to_date;
+			state.rows = ts.rows || [];
+			renderRows();
+			goToStep(2);
+			showToast("Draft loaded. You can now edit and save.");
+		} catch (error) {
+			console.error("Error loading draft:", error);
+			showToast("Error loading draft: " + (error.message || "Unknown error"));
+		} finally {
+			setActionButtonState(false, "");
+		}
+	}
+
+	function validatePayPeriod() {
+		if (!payFromDateInput.value || !payToDateInput.value) {
+			showToast("Please select both From Date and To Date for pay period.");
+			return false;
+		}
+		if (payToDateInput.value < payFromDateInput.value) {
+			showToast("To Date cannot be earlier than From Date.");
+			return false;
+		}
+		return true;
+	}
+
+	function getRowsPayload() {
+		return state.rows
+			.map(function (row) {
+				return {
+					employee_id: row.employee_id || "",
+					employee: (row.employee || "").trim(),
+					week1Regular: Number(row.week1Regular || 0),
+					week1Overtime: Number(row.week1Overtime || 0),
+					week2Regular: Number(row.week2Regular || 0),
+					week2Overtime: Number(row.week2Overtime || 0)
+				};
+			})
+			.filter(function (row) {
+				return Boolean(row.employee) || row.week1Regular || row.week1Overtime || row.week2Regular || row.week2Overtime;
+			});
+	}
+
+	function setActionButtonState(isBusy, action) {
+		saveDraftEntryBtn.disabled = isBusy;
+		saveDraftReviewBtn.disabled = isBusy;
+		submitBtn.disabled = isBusy;
+		reviewBtn.disabled = isBusy;
+
+		if (!isBusy) {
+			saveDraftEntryBtn.textContent = "Save Draft";
+			saveDraftReviewBtn.textContent = "Save Draft";
+			submitBtn.textContent = "Submit Timesheet";
+			return;
+		}
+
+		if (action === "draft") {
+			saveDraftEntryBtn.textContent = "Saving...";
+			saveDraftReviewBtn.textContent = "Saving...";
+		}
+
+		if (action === "submit") {
+			submitBtn.textContent = "Submitting...";
+		}
+	}
+
+	function clearEntryForNextTimesheet() {
+		state.draftName = null;
+		document.getElementById("confirmCheck").checked = false;
+		successMessage.hidden = true;
+		clearSignature();
+		setDefaultPayPeriod();
+		setRowsFromEmployees((state.client && state.client.employees) || []);
+		updateSummary();
+	}
+
+	function showSubmitSuccessModal() {
+		submitSuccessModal.hidden = false;
+	}
+
+	function hideSubmitSuccessModal() {
+		submitSuccessModal.hidden = true;
+	}
+
+	async function persistTimesheet(action) {
+		if (!state.client || !state.client.name) {
+			showToast("Session expired. Please login again.");
+			goToStep(1);
+			return;
+		}
+
+		if (!validatePayPeriod()) {
+			return;
+		}
+
+		const rowsPayload = getRowsPayload();
+		if (!rowsPayload.length) {
+			showToast("Add at least one timesheet row before saving.");
+			return;
+		}
+
+		let signatureData = null;
+		if (action === "submit") {
+			if (!document.getElementById("confirmCheck").checked) {
+				showToast("Confirm the declaration before submitting.");
+				return;
+			}
+			if (!signatureHasContent) {
+				showToast("Add a signature before submitting.");
+				return;
+			}
+			signatureData = canvas.toDataURL("image/png");
+		}
+
+		setActionButtonState(true, action);
+		try {
+			const result = await callPortalMethod("solnrus.www.timesheet_submission_portal.save_or_submit_timesheet", {
+				client_name: state.client.name,
+				from_date: payFromDateInput.value,
+				to_date: payToDateInput.value,
+				action: action,
+				rows: rowsPayload,
+				signature: signatureData
+			});
+
+			if (!result.ok) {
+				showToast(result.message || "Unable to save timesheet.");
+				return;
+			}
+
+			state.client.drafts = result.drafts || [];
+			updateHeroDrafts();
+			successMessage.hidden = action !== "submit";
+			if (action === "submit") {
+				clearEntryForNextTimesheet();
+				showSubmitSuccessModal();
+			}
+			showToast(result.message || (action === "submit" ? "Timesheet submitted successfully." : "Timesheet draft saved successfully."));
+		} catch (error) {
+			showToast(action === "submit" ? "Unable to submit timesheet right now." : "Unable to save draft right now.");
+		} finally {
+			setActionButtonState(false, action);
+		}
+	}
+
+	function createBlankRow() {
+		return {
+			employee_id: "",
+			employee: "",
+			week1Regular: 0,
+			week1Overtime: 0,
+			week2Regular: 0,
+			week2Overtime: 0
+		};
+	}
+
+	function setRowsFromEmployees(employees) {
+		const list = Array.isArray(employees) ? employees : [];
+		state.rows = list.map(function (row) {
+			return {
+				employee_id: row.employee_id || "",
+				employee: row.employee_name || "",
+				week1Regular: 0,
+				week1Overtime: 0,
+				week2Regular: 0,
+				week2Overtime: 0
+			};
+		});
+		renderRows();
+		updateSummary();
+
+		if (!state.rows.length) {
+			showToast("No employees linked to this property. Use Add Row to enter timesheet lines.");
+		}
+	}
+
+	function renderRows() {
+		rowsContainer.innerHTML = "";
+		if (!state.rows.length) {
+			const emptyRow = document.createElement("tr");
+			emptyRow.innerHTML = '<td colspan="5" class="ts-empty-row">No employee rows yet. Click "Add Row" to create one.</td>';
+			rowsContainer.appendChild(emptyRow);
+			return;
+		}
+
+		state.rows.forEach(function (row, rowIndex) {
+			const tr = document.createElement("tr");
+			tr.innerHTML = [
+				createEmployeeCell(row.employee, rowIndex),
+				createInputCell(row.week1Regular, rowIndex, "week1Regular"),
+				createInputCell(row.week1Overtime, rowIndex, "week1Overtime"),
+				createInputCell(row.week2Regular, rowIndex, "week2Regular"),
+				createInputCell(row.week2Overtime, rowIndex, "week2Overtime")
+			].join("");
+			rowsContainer.appendChild(tr);
+		});
+
+		Array.from(rowsContainer.querySelectorAll(".ts-entry-input")).forEach(function (input) {
+			input.addEventListener("input", function (event) {
+				const rowIndex = Number(event.target.dataset.rowIndex);
+				const fieldname = event.target.dataset.fieldname;
+				state.rows[rowIndex][fieldname] = Number(event.target.value || 0);
+				updateSummary();
+			});
+		});
+
+		Array.from(rowsContainer.querySelectorAll(".ts-name-input")).forEach(function (input) {
+			input.addEventListener("input", function (event) {
+				const rowIndex = Number(event.target.dataset.rowIndex);
+				state.rows[rowIndex].employee = event.target.value;
+				state.rows[rowIndex].employee_id = "";
+				updateSummary();
+			});
+		});
+	}
+
+	function createEmployeeCell(value, rowIndex) {
+		const safeValue = String(value || "").replace(/"/g, "&quot;");
+		return '<td><input class="ts-name-input" type="text" placeholder="Employee name" value="' + safeValue + '" data-row-index="' + rowIndex + '"></td>';
+	}
+
+	function createInputCell(value, rowIndex, fieldname) {
+		return "<td><input class=\"ts-entry-input\" type=\"number\" min=\"0\" step=\"0.5\" value=\"" + value + "\" data-row-index=\"" + rowIndex + "\" data-fieldname=\"" + fieldname + "\"></td>";
+	}
+
+	function goToStep(stepNumber) {
+		state.currentStep = stepNumber;
+		steps.forEach(function (panel) {
+			panel.classList.toggle("active", Number(panel.dataset.stepPanel) === stepNumber);
+		});
+		indicators.forEach(function (indicator) {
+			const indicatorStep = Number(indicator.dataset.stepIndicator);
+			indicator.classList.toggle("active", indicatorStep === stepNumber);
+			indicator.classList.toggle("completed", indicatorStep < stepNumber);
+		});
+		logoutBtn.hidden = stepNumber === 1;
+		updateSummary();
+
+		if (stepNumber === 3) {
+			window.requestAnimationFrame(function () {
+				resizeCanvas();
+			});
+		}
+	}
+
+	function resetFlow() {
+		state.currentStep = 1;
+		state.client = null;
+		state.rows = [];
+		state.draftName = null;
+		document.getElementById("confirmCheck").checked = false;
+		successMessage.hidden = true;
+		setDefaultPayPeriod();
+		loginForm.reset();
+		setLoginFeedback("", false);
+		updateHeaderIdentity();
+		updateHeroDrafts();
+		clearSignature();
+		renderRows();
+		updateSummary();
+		goToStep(1);
+	}
+
+	loginForm.addEventListener("submit", async function (event) {
+		event.preventDefault();
+
+		const email = usernameInput.value.trim();
+		const password = passwordInput.value;
+		if (!email || !password) {
+			setLoginFeedback("Email and password are required.", false);
+			return;
+		}
+
+		loginBtn.disabled = true;
+		loginBtn.textContent = "Validating...";
+		setLoginFeedback("", false);
+
+		try {
+			const result = await callPortalMethod("solnrus.www.timesheet_submission_portal.validate_portal_client", {
+				email: email,
+				password: password
+			});
+			if (!result.ok) {
+				setLoginFeedback(result.message || "Invalid email or password.", false);
+				return;
+			}
+
+			state.client = result.client || null;
+			state.draftName = null;
+			updateHeaderIdentity();
+			updateHeroDrafts();
+			setRowsFromEmployees((state.client && state.client.employees) || []);
+			setLoginFeedback(result.message || "Login successful.", true);
+			setDefaultPayPeriod();
+			goToStep(2);
+		} catch (error) {
+			setLoginFeedback("Unable to validate login right now. Please try again.", false);
+		} finally {
+			loginBtn.disabled = false;
+			loginBtn.textContent = "Login";
+		}
+	});
+
+	addRowBtn.addEventListener("click", function () {
+		state.rows.push(createBlankRow());
+		renderRows();
+		updateSummary();
+	});
+
+	saveDraftEntryBtn.addEventListener("click", async function () {
+		await persistTimesheet("draft");
+	});
+
+	saveDraftReviewBtn.addEventListener("click", async function () {
+		await persistTimesheet("draft");
+	});
+
+	payFromDateInput.addEventListener("change", function () {
+		if (payFromDateInput.value) {
+			payToDateInput.min = payFromDateInput.value;
+		}
+		if (payToDateInput.value && payFromDateInput.value && payToDateInput.value < payFromDateInput.value) {
+			payToDateInput.value = payFromDateInput.value;
+		}
+		updateSummary();
+	});
+
+	payToDateInput.addEventListener("change", function () {
+		updateSummary();
+	});
+
+	reviewBtn.addEventListener("click", function () {
+		if (!validatePayPeriod()) {
+			return;
+		}
+		goToStep(3);
+	});
+
+	document.querySelectorAll("[data-back-step]").forEach(function (button) {
+		button.addEventListener("click", function () {
+			goToStep(Number(button.dataset.backStep));
+		});
+	});
+
+	logoutBtn.addEventListener("click", resetFlow);
+
+	submitAnotherBtn.addEventListener("click", function () {
+		hideSubmitSuccessModal();
+		goToStep(2);
+	});
+
+	submitBtn.addEventListener("click", async function () {
+		await persistTimesheet("submit");
+	});
+
+	const canvas = document.getElementById("signaturePad");
+	const context = canvas.getContext("2d");
+	let drawing = false;
+	let signatureHasContent = false;
+
+	function resizeCanvas() {
+		const ratio = window.devicePixelRatio || 1;
+		const rect = canvas.getBoundingClientRect();
+		canvas.width = rect.width * ratio;
+		canvas.height = rect.height * ratio;
+		context.setTransform(1, 0, 0, 1, 0, 0);
+		context.scale(ratio, ratio);
+		context.lineWidth = 2;
+		context.lineCap = "round";
+		context.strokeStyle = "#102243";
+	}
+
+	function getPoint(event) {
+		const rect = canvas.getBoundingClientRect();
+		if (event.touches && event.touches[0]) {
+			return {
+				x: event.touches[0].clientX - rect.left,
+				y: event.touches[0].clientY - rect.top
+			};
+		}
+		return {
+			x: event.clientX - rect.left,
+			y: event.clientY - rect.top
+		};
+	}
+
+	function startDrawing(event) {
+		if (!canvas.width || !canvas.height) {
+			resizeCanvas();
+		}
+		drawing = true;
+		signatureHasContent = true;
+		const point = getPoint(event);
+		context.beginPath();
+		context.moveTo(point.x, point.y);
+		event.preventDefault();
+	}
+
+	function draw(event) {
+		if (!drawing) {
+			return;
+		}
+		const point = getPoint(event);
+		context.lineTo(point.x, point.y);
+		context.stroke();
+		event.preventDefault();
+	}
+
+	function stopDrawing() {
+		drawing = false;
+	}
+
+	function clearSignature() {
+		context.clearRect(0, 0, canvas.width, canvas.height);
+		signatureHasContent = false;
+	}
+
+	document.getElementById("clearSignatureBtn").addEventListener("click", clearSignature);
+	canvas.addEventListener("mousedown", startDrawing);
+	canvas.addEventListener("mousemove", draw);
+	canvas.addEventListener("mouseup", stopDrawing);
+	canvas.addEventListener("mouseleave", stopDrawing);
+	canvas.addEventListener("touchstart", startDrawing, { passive: false });
+	canvas.addEventListener("touchmove", draw, { passive: false });
+	canvas.addEventListener("touchend", stopDrawing);
+	window.addEventListener("resize", resizeCanvas);
+
+	renderRows();
+	resizeCanvas();
+	setDefaultPayPeriod();
+	updateHeaderIdentity();
+	updateHeroDrafts();
+	updateSummary();
+	goToStep(1);
+
+	globalState = {
+		state: state,
+		callPortalMethod: callPortalMethod,
+		showToast: showToast,
+		setActionButtonState: setActionButtonState,
+		renderRows: renderRows,
+		goToStep: goToStep,
+		payFromDateInput: payFromDateInput,
+		payToDateInput: payToDateInput
+	};
+});
+</script>
+{% endblock %}

@@ -1,0 +1,391 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "PAYSTUB-.#####",
+ "creation": "2026-02-03 21:37:49.617782",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee_info_section",
+  "employee",
+  "employee_name",
+  "company",
+  "department",
+  "branch",
+  "column_break_ofod",
+  "posting_date",
+  "status",
+  "currency",
+  "email",
+  "payroll_info_section",
+  "start_date",
+  "payroll_frequency",
+  "end_date",
+  "column_break_edkg",
+  "mode_of_payment",
+  "payroll_period_start_date",
+  "payroll_period_end_date",
+  "payment_days_tab",
+  "working_days",
+  "absent_days",
+  "column_break_ommz",
+  "payment_days",
+  "earnings_and_deductions_tab",
+  "section_break_rfos",
+  "paystub_earning",
+  "column_break_twjq",
+  "paystub_deduction",
+  "working_hour_details_section",
+  "total_woring_hours",
+  "column_break_ngrq",
+  "total_overtime_hours",
+  "overtime_hour_rate_usd",
+  "total_section",
+  "gross_pay_usd",
+  "total_deduction_usd",
+  "column_break_hcsz",
+  "gross_year_to_date_usd",
+  "net_pay_info_tab",
+  "net_pay_usd",
+  "total_in_words_usd",
+  "column_break_uutg",
+  "year_to_date_usd",
+  "bank_details_tab",
+  "bank_name",
+  "column_break_uplc",
+  "bank_account_number",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee_info_section",
+   "fieldtype": "Section Break",
+   "label": "Employee Info"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Data",
+   "label": "Company"
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department"
+  },
+  {
+   "fetch_from": "employee.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_ofod",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted"
+  },
+  {
+   "fieldname": "payroll_info_section",
+   "fieldtype": "Section Break",
+   "label": "Payroll Info"
+  },
+  {
+   "fieldname": "payroll_frequency",
+   "fieldtype": "Select",
+   "label": "Payroll Frequency",
+   "options": "\nMonthly\nFortnightly\nBimonthly\nWeekly\nDaily"
+  },
+  {
+   "fieldname": "payment_days_tab",
+   "fieldtype": "Tab Break",
+   "label": "Payment Days"
+  },
+  {
+   "fieldname": "working_days",
+   "fieldtype": "Data",
+   "label": "Working Days"
+  },
+  {
+   "fieldname": "absent_days",
+   "fieldtype": "Data",
+   "label": "Absent Days"
+  },
+  {
+   "fieldname": "column_break_ommz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_days",
+   "fieldtype": "Data",
+   "label": "Payment Days"
+  },
+  {
+   "fieldname": "earnings_and_deductions_tab",
+   "fieldtype": "Tab Break",
+   "label": "Earnings and Deductions"
+  },
+  {
+   "fieldname": "working_hour_details_section",
+   "fieldtype": "Section Break",
+   "label": "Working Hour Details"
+  },
+  {
+   "fieldname": "total_woring_hours",
+   "fieldtype": "Data",
+   "label": "Total Woring Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ngrq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_overtime_hours",
+   "fieldtype": "Data",
+   "label": "Total Overtime Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overtime_hour_rate_usd",
+   "fieldtype": "Currency",
+   "label": "Overtime Hour Rate (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Paystub Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "Paystub End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_edkg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Select",
+   "label": "Mode of Payment",
+   "options": "Cash\nBank\nCheque"
+  },
+  {
+   "fieldname": "total_section",
+   "fieldtype": "Section Break",
+   "label": "Total"
+  },
+  {
+   "fieldname": "gross_pay_usd",
+   "fieldtype": "Currency",
+   "label": "Gross Pay (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_deduction_usd",
+   "fieldtype": "Currency",
+   "label": "Total Deduction (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_hcsz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_year_to_date_usd",
+   "fieldtype": "Currency",
+   "label": "Gross Year To Date (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_pay_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "Net Pay Info"
+  },
+  {
+   "fieldname": "net_pay_usd",
+   "fieldtype": "Currency",
+   "label": "Net Pay (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_in_words_usd",
+   "fieldtype": "Data",
+   "label": "Total in words (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_uutg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Total salary booked for this employee from the beginning of the year (paystub period or fiscal year) up to the current paystub's end date.",
+   "fieldname": "year_to_date_usd",
+   "fieldtype": "Currency",
+   "label": "Year To Date (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bank_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Bank Details"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name"
+  },
+  {
+   "fieldname": "column_break_uplc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_account_number",
+   "fieldtype": "Data",
+   "label": "Bank Account Number"
+  },
+  {
+   "default": "USD",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payroll_period_start_date",
+   "fieldtype": "Date",
+   "label": "Payroll Period Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payroll_period_end_date",
+   "fieldtype": "Date",
+   "label": "Payroll Period End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Paystubs",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_rfos",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "paystub_earning",
+   "fieldtype": "Table",
+   "label": "Earnings",
+   "options": "Paystub Earning"
+  },
+  {
+   "fieldname": "column_break_twjq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paystub_deduction",
+   "fieldtype": "Table",
+   "label": "Deductions",
+   "options": "Paystubs Deductions"
+  },
+  {
+   "fetch_from": "employee.prefered_email",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-13 12:52:13.626392",
+ "modified_by": "Administrator",
+ "module": "Solnrus",
+ "name": "Paystubs",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name"
+}
